@@ -41,6 +41,8 @@ export default async function handler(req, res) {
         const raw = await redis(['GET', KEY])
         try { if (raw) statuses.zba = JSON.parse(raw) } catch { /* skip */ }
       }
+      // 試験：VercelのCDNに60秒ためられるかの確認用（プレビュー環境でのみ確認する）
+      res.setHeader('Cache-Control', 's-maxage=60')
       return res.json({ statuses, status: statuses.zba || null })
     }
 
